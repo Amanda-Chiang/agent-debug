@@ -1,0 +1,111 @@
+{
+  "name": "agent-debugger",
+  "displayName": "Agent Debugger",
+  "description": "Observe, replay, and debug AI agent runs from VSCode",
+  "version": "0.0.1",
+  "publisher": "agent-debugger-dev",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["*"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agent-debugger",
+          "title": "Agent Debugger",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "agent-debugger": [
+        {
+          "id": "agentDebugger.runs",
+          "name": "Agent Debugger",
+          "type": "tree"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "agentDebugger.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)",
+        "category": "Agent Debugger"
+      },
+      {
+        "command": "agentDebugger.newTask",
+        "title": "New Task",
+        "icon": "$(add)",
+        "category": "Agent Debugger"
+      },
+      {
+        "command": "agentDebugger.openRun",
+        "title": "Open Run",
+        "category": "Agent Debugger"
+      },
+      {
+        "command": "agentDebugger.startObserving",
+        "title": "Start Observing Claude Code",
+        "icon": "$(eye)",
+        "category": "Agent Debugger"
+      }
+    ],
+    "viewsWelcome": [
+      {
+        "view": "agentDebugger.runs",
+        "contents": "No runs yet.\n[+ New Task](command:agentDebugger.newTask)\n\nMake sure the backend is running:\n```\ncd backend && uvicorn main:app --reload\n```"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "agentDebugger.newTask",
+          "when": "view == agentDebugger.runs",
+          "group": "navigation@1"
+        },
+        {
+          "command": "agentDebugger.refresh",
+          "when": "view == agentDebugger.runs",
+          "group": "navigation@2"
+        },
+        {
+          "command": "agentDebugger.startObserving",
+          "when": "view == agentDebugger.runs",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Agent Debugger",
+      "properties": {
+        "agentDebugger.backendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000",
+          "description": "Agent Debugger backend URL"
+        },
+        "agentDebugger.pollIntervalMs": {
+          "type": "number",
+          "default": 2000,
+          "description": "Polling interval for live run updates (ms)"
+        },
+        "agentDebugger.observeClaudeCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically observe Claude Code sessions via file system"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "esbuild": "^0.20.0"
+  }
+}

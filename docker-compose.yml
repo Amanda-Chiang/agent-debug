@@ -1,0 +1,19 @@
+# creates a service (container) named "db"
+# database url: "postgresql://agent:agentpw@localhost:5432/agentdb"
+#docker-compose up -d  # Start the database
+#docker-compose down   # Stop it (data persists)
+#docker-compose down -v  # Stop and delete all data
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: agentpw
+      POSTGRES_DB: agentdb
+    ports:
+      - "5432:5432" #maps port 5432 on my computer to port 5432 in the container
+      # allows me to connect from my local machine
+    volumes:
+      - pgdata:/var/lib/postgresql/data #persists database data so we don't lose it when container stops
+volumes:
+  pgdata:
